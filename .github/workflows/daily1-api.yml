@@ -6,6 +6,9 @@ on:
 
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   run-postman:
     runs-on: ubuntu-latest
@@ -22,3 +25,12 @@ jobs:
           newman run KHB_LIVE.JSON \
           -e KHBLIVEENV.json \
           --reporters cli
+
+      - name: Push changes
+        run: |
+          git config --global user.name "github-actions"
+          git config --global user.email "github-actions@github.com"
+
+          git add .
+          git commit -m "Daily API run update" || echo "No changes to commit"
+          git push
