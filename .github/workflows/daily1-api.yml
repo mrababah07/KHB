@@ -1,4 +1,4 @@
-name: Run KHB API Collection Daily
+name: Run KHB API Collection Daily1
 
 on:
   schedule:
